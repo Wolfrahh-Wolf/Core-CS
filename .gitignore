@@ -1,0 +1,121 @@
+# ==============================================================================
+# C / C++ Compiled Binaries, Objects & Debug Symbols
+# ==============================================================================
+*.exe
+*.out
+*.app
+*.bin
+*.o
+*.obj
+*.so
+*.dll
+*.dylib
+*.a
+*.lib
+
+# Debug symbols & folders
+*.dSYM/
+*.pdb
+*.ilk
+*.su
+*.idb
+
+# CMake & build output directories
+[Bb]uild/
+[Bb]in/
+[Oo]ut/
+cmake-build-*/
+CMakeFiles/
+CMakeCache.txt
+Makefile
+*.cmake
+
+# ==============================================================================
+# Competitive Programming Local I/O Files & Test Fixtures
+# (Keeps sample test cases and temporary outputs off GitHub)
+# ==============================================================================
+input.txt
+output.txt
+error.txt
+in*.txt
+out*.txt
+test*.txt
+ans*.txt
+*.in
+*.ans
+
+# Local stress testing / generator binaries & scratchpads
+gen
+generator
+stress
+brute
+brute_force
+checker
+temp.*
+scratch.*
+
+# ==============================================================================
+# IDEs & Editor Configurations
+# ==============================================================================
+# Visual Studio Code
+.vscode/*
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+*.code-workspace
+
+# Visual Studio
+.vs/
+*.sln
+*.vcxproj
+*.vcxproj.user
+*.vcxproj.filters
+
+# CLion / JetBrains
+.idea/
+*.iml
+
+# Sublime Text
+*.sublime-workspace
+*.sublime-project
+
+# ==============================================================================
+# Multi-Language Runtime Artifacts (Python / Java / Rust / Go)
+# ==============================================================================
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+
+# Java
+*.class
+*.jar
+
+# Rust / Cargo
+target/
+Cargo.lock
+
+# ==============================================================================
+# OS-Specific Metadata Files
+# ==============================================================================
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Linux
+*~
+.directory
+
+# Agents
+.opencode
+.agents
+AGENTS.md
