@@ -22,16 +22,10 @@ public:
         int actualCnt = 0;
 
         for(int i = 0; i < nums.size(); i++){
-            if(cnt == 0){
-                curEle = nums[i];
-            }
+            if(cnt == 0) curEle = nums[i];
 
-            if(curEle == nums[i]){
-                cnt++;
-            }
-            else{
-                cnt--;
-            }
+            if(curEle == nums[i]) cnt++;
+            else cnt--;
         }
 
         // For Verification(No need for LC)
@@ -45,6 +39,8 @@ public:
         return -1; // No Need for LC
     }
 };
+
+// Algorithm: Boyer–Moore Majority Vote Algorithm
 
 // Approach:
 //   1. Use Boyer-Moore Voting Algorithm to find a candidate majority element.
@@ -68,8 +64,7 @@ public:
 // Variants:
 // Majority Element II (n/3), find all elements appearing > n/k times
 
-int main()
-{
-    // Main Function placeholder for testing
+int main(){ 
+
     return 0;
 }

@@ -14,18 +14,21 @@ using namespace std;
 // Intuition:
 //   
 
-class Solution {
+class Solution{
 private:
     vector<int> generateElements(int rows){
         vector<int> elements;
-        long long elem = 1;
+        long long elem = 1; // NOTE
         elements.push_back(1); // Starting Element of all the Rows
 
         for(int col = 1; col < rows; col++){
-            elem = elem * (rows-col) / col;
+            elem = elem * (rows - col) / col;
             // Expansion of Above Computation
-            // elem = elem * (rows-col);
+            // elem = elem * (rows - col);
             // elem = elem / col;
+
+            // nCr = nC(r-1) × (n-r+1) / r
+
             elements.push_back(elem);
         }
 
@@ -41,9 +44,12 @@ public:
         }
 
         return ans;
-        
     }
 };
+
+// Technique:
+// Binomial Coefficient Formula ==> C(n,k) = C(n,k-1) * (n - k + 1) / k
+// Formula => elem = elem * (row - col) / col
 
 // Approach:
 //   1. For each row from 1 to numRows, generate its elements.

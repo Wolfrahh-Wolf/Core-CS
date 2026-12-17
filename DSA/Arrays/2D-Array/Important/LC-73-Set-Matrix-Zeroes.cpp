@@ -19,24 +19,24 @@ public:
     void setZeroes(vector<vector<int>>& matrix) {
         int n = matrix.size();
         int m = matrix[0].size(); 
-        int col0 = 1; 
+        int col0 = 1; // To have tracks of Zero on 0th Row
 
         // Finding the Rows and Coloums that should be marked Zero
-        for(int i = 0; i < n; i++){
-            for(int j = 0; j < m; j++){
+        for(int i = 0; i<n; i++){
+            for(int j = 0; j<m; j++){
                 // <=== TRICKY ===>
                 if(matrix[i][j] == 0){
                     matrix[i][0] = 0; //Marking i-th Row
 
-                    if( j != 0) matrix[0][j] = 0; //Marking j-th Row
+                    if(j != 0) matrix[0][j] = 0; //Marking j-th Row
                     else col0 = 0;
                 }
             }
         }
 
         // Marking Zeros
-        for(int i = 1; i < n; i++){
-            for(int j = 1; j < m; j++){
+        for(int i = 1; i<n; i++){
+            for(int j = 1; j<m; j++){
                 if(matrix[i][0] == 0 || matrix[0][j] == 0){
                     matrix[i][j] = 0;
                 }
@@ -45,20 +45,19 @@ public:
 
         //Marking Zeroes on 0th Coloumn
         if(matrix[0][0] == 0){ 
-            for(int j = 0; j < m; j++){
+            for(int j = 0; j<m; j++){
                 matrix[0][j] = 0;
             }
         }
         
         //Marking Zeroes on 0th Row
         if(col0 == 0){ //Marking Zeroes on 0th Row
-            for(int i = 0; i < n; i++){
+            for(int i = 0; i<n; i++){
                 matrix[i][0] = 0;
             }
         }
     }
 };
-
 // Approach:
 //   1. Use first row and column as marker arrays to avoid extra space.
 //   2. First pass: mark the first row and column for each zero found.
@@ -82,8 +81,7 @@ public:
 // Variants:
 // Zero matrix with O(min(N,M)) extra space, sparse matrix zeroing
 
-int main()
-{
-    // Main Function placeholder for testing
+int main(){
+    
     return 0;
 }

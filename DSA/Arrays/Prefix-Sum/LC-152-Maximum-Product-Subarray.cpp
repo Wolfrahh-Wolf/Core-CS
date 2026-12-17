@@ -20,14 +20,15 @@ using namespace std;
 
 class Solution {
 public:
-    int maxProduct(vector<int>& nums) {
+    int maxProduct(vector<int>& nums){
+        // NOTE: Track Subarray from both the Directions
         double prefixPro = 1;
         double suffixPro = 1;
 
         double ans = INT_MIN;
 
         int n = nums.size();
-
+        
         for(int i = 0; i < n; i++){
             if(prefixPro == 0) prefixPro = 1;
             if(suffixPro == 0) suffixPro = 1;

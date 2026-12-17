@@ -52,13 +52,31 @@ public:
                 for(int i = bottom; i >= top; i--){
                     ans.push_back(matrix[i][left]);
                 }
-
+                
                 left++;
             }
         }
+        
         return ans;
     }
 };
+
+// Technique:
+// Boundary Method/Peeling Layers
+// Multi-Pointers => Four-Pointers
+
+// Approach: Iterate over the matrix edges in a spiral order using four pointers (top, bottom, left, right).
+// Traversals
+// i) Right across the Top Row
+// ii) Down across the Right Column
+// iii) Left across the Bottom RoW
+// iv) Top the Left Column
+// Shrinking the boundaries after each step. Repeat until all elements are traversed.
+
+// TC: O(M*N)
+// SC: O(1)
+
+// Verdict: Optimal
 
 // Approach:
 //   1. Initialize four pointers: top, bottom, left, right.
@@ -83,6 +101,6 @@ public:
 // Spiral matrix II, rotate image by 90 degrees, set matrix zero, game of life
 
 int main(){
-    // Main Function placeholder for testing
+    
     return 0;
 }

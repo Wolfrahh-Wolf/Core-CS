@@ -13,7 +13,7 @@ using namespace std;
 // Revised:
 
 // Intuition:
-//   
+//   Reversal Check => Digit Extraction
 
 class Solution {
 public:

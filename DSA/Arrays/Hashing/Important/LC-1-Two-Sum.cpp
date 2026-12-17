@@ -13,7 +13,7 @@ using namespace std;
 // Revised:
 
 // Intuition:
-//   
+//   Fast Lookup => Hashing
 
 class Solution {
 public:

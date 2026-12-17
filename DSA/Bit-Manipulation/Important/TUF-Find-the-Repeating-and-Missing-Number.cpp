@@ -19,21 +19,27 @@ public:
         int n = nums.size();
         int xr = 0;
 
+        // Gives Missing ^ Repeating
         for(int i = 0; i < n; i++){
             xr ^= nums[i];
             xr ^= (i + 1);
         }
-
+        
+        // Get the rightmost set bit in xr
         int number = (xr & ~(xr - 1));
 
         int zero = 0;
-        int one = 0;
+        int one  = 0;
 
+        //Group the numbers based on the differentiating bit
+        // Number that falls into the 0 group
         for(int i = 0; i < n; i++){
             if((nums[i] & number) != 0) one ^= nums[i];
             else zero ^= nums[i];
         }
 
+        // Run Twice
+        // Once for nums[i] & once for 1 - n
         for(int i = 1; i <= n; i++){
             if((i & number)) one ^= i;
                 
@@ -51,6 +57,7 @@ public:
         return {one, zero};
     }
 };
+
 
 // Approach:
 //   1. XOR all array elements and numbers from 1 to N to get missing XOR repeating.

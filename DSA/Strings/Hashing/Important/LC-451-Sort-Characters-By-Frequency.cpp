@@ -5,6 +5,9 @@ using namespace std;
 // Problem: Sort Characters By Frequency | LC 451 | Medium
 // Link: https://leetcode.com/problems/sort-characters-by-frequency/
 
+// Technique:
+// Hashing + Custom Sorting
+
 // Pattern:
 // Hashing
 // Custom Sorting
@@ -12,8 +15,7 @@ using namespace std;
 // Confidence:
 // Revised:
 
-// Intuition:
-//   
+// Intuition:   
 
 class Solution{	
 private:
@@ -22,6 +24,8 @@ private:
         if(pair1.first < pair2.first) return false;
 
         return pair1.second < pair2.second;
+
+        // NOTE: TRUE => First Elem should come before the second
     }
 
 public:
@@ -49,25 +53,31 @@ public:
 };
 
 // Approach:
-//   1. Count frequency of every character using a fixed-size frequency array
-//   2. Store each character with its frequency in a pair array
-//   3. Sort by descending frequency, then lexicographically for ties
-//   4. Construct result by appending each character its frequency times
+//   Count the frequency of every character
+//   using a fixed-size frequency array.
+//   Store each character along with its frequency
+//   in a pair array.
+//   Sort the array in descending order of frequency.
+//   If two characters have the same frequency,
+//   sort them lexicographically.
+//   Construct the answer by appending each
+//   character frequency times in sorted order.
 
 // Edge cases:
-//   empty string => returns empty result immediately
+//   Empty String => Returns empty result immediately
 
 // TC: O(N)
-// N => Length of string for counting; O(256 log 256) for constant-size sort
+// N => Length of the string
+// O(N) => Frequency counting
+// O(256 log 256) => Sorting constant-size array
 
 // SC: O(1)
-// C => Fixed-size array of 256 character-frequency pairs
+// Fixed-size array of 256 characters
 
 // Mistakes:
-//   
+//
 
 // Variants:
-// Use a max-heap to extract characters by frequency in O(N + K log K)
 
 int main(){
     

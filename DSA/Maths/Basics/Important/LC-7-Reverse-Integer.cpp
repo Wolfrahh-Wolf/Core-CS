@@ -8,22 +8,24 @@ using namespace std;
 // Pattern:
 // Math
 // Integer Reversal
+// Digit Extraction
 
 // Confidence:
 // Revised:
 
 // Intuition:
-//   
+//   Reversal => Digit Extraction
 
 class Solution {
 public:
-    int reverse(int x) {
+    int reverse(int x){
         int revNum = 0;
         int digit = 0;
+
         while(x!=0){
             digit = x%10;
 
-            // Edge Case: No Overflow
+            // Edge Case
             if((revNum > INT_MAX/10) || (revNum == INT_MAX/10 && digit > 7)) return 0;
             if((revNum < INT_MIN/10) || (revNum == INT_MIN/10 && digit < -8)) return 0;
 
