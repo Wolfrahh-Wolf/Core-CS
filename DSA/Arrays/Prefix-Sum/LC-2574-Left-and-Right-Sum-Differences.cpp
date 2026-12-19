@@ -12,9 +12,7 @@ using namespace std;
 // Revised:
 
 // Intuition:
-//   Compute the total sum as the initial right sum. Traverse once,
-//   removing each element from the right sum and adding it to the
-//   left sum. Record the absolute difference at each index.
+// Straight Forward Simulation
 
 class Solution {
 public:

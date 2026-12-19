@@ -27,8 +27,10 @@ public:
             sortedArr.end()
         );
         
-        // NOTE: unique -> Returns a iterator(it) at first duplicate by pushing the unique front
-        // erase(): Deletes the Duplicates from it till end
+        // NOTE: The array must be sorted before applying unique() to remove all duplicates.
+
+        // unique(begin, end) → Moves duplicates to the end and returns the new logical end iterator.
+        // erase(start, end)  → Physically removes elements from the specified range.
 
         unordered_map<int, int> rank;
 

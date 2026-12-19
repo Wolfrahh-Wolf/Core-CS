@@ -2,7 +2,7 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-// Problem: Second Highest Occuring Element | TUF | ? (?)
+// Problem: Second Highest Occuring Element | TUF |
 // Link: https://www.naukri.com/code360/problems/second-highest-occurring-element_3210210
 
 // Pattern:

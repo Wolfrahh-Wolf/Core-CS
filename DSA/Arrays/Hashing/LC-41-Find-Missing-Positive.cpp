@@ -13,6 +13,7 @@ using namespace std;
 // Revised:
 
 // Intuition:
+// Place Every Element at its Correct Place
 
 class Solution {
 public:
@@ -20,10 +21,11 @@ public:
         int n = nums.size();
 
         // Place each number in its correct position: x → index (x-1)
-        for(int i = 0; i < n; i++) {
+        for(int i = 0; i < n; i++){
+            // NOTE: While Loop
             while(nums[i] > 0 && nums[i] <= n && nums[i] != nums[nums[i] - 1]){
-                // nums[i] != nums[nums[i] - 1] ==> Correct Position
-                // Coorect Position of Value "X" will be at Index "X-1"
+                // nums[i] != nums[nums[i] - 1] ==> Check Not in Correct Position
+                // Correct Position of Value "X" will be at Index "X-1"
                 swap(nums[i], nums[nums[i] - 1]);
             }
         }
@@ -60,7 +62,7 @@ public:
 // Variants:
 // Find all missing numbers, find all duplicates in array
 
-int main()
-{
+int main(){
+    
     return 0;
 }

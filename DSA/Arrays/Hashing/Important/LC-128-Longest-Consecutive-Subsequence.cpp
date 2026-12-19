@@ -13,7 +13,7 @@ using namespace std;
 // Revised:
 
 // Intuition:
-//   
+// A No is a starting No of Seq if No-1 is not there
 
 class Solution {
 public:
@@ -46,6 +46,18 @@ public:
         return longest;
     } 
 };
+
+// Technique:
+// Hash Set
+
+// Approach: Traverse the array using a set for O(1) lookups.
+// For each number, if its predecessor is missing, treat it as the start of a sequence.
+// Count consecutive numbers from there, updating the maximum length found.
+
+// TC: O(N)
+// SC: O(N)
+
+// Verdict: Optimal
 
 // Approach:
 //   1. Insert all elements into a hash set for O(1) lookups

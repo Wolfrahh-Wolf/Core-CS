@@ -14,21 +14,22 @@ using namespace std;
 
 // Intuition:
 //   Use a running prefix sum and store the earliest index where
-//   each sum occurs. If the same sum appears again, the subarray
+//   each sum occurs. 
+//   If the same sum appears again, the subarray
 //   between the two indices has sum 0.
 
-class Solution {
+class Solution{
 public:
     int maxLen(vector<int>& arr){
         map<long long, int> preSumMap;
         long long sum = 0;
         int maxLen = 0;
-
+        
         for(int i = 0; i<arr.size(); i++){
             sum += arr[i];
 
             if(sum == 0) maxLen = max(maxLen, i+1);
-
+            
             long long rem = sum;
 
             if(preSumMap.find(rem) != preSumMap.end()){

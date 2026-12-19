@@ -13,6 +13,7 @@ using namespace std;
 // Revised:
 
 // Intuition:
+// Check Validity on Row, Col & Box
 
 // My Code - 3 Helper Functiions - More Modular - Optimal
 class Solution {
@@ -23,6 +24,7 @@ private:
         for(int i = 0; i < 9; i++){
             if(board[row][i] == '.') continue;
             if(rowMap[board[row][i] - '0']) return false;
+
             rowMap[board[row][i] - '0'] = 1;
         }
 
@@ -35,6 +37,7 @@ private:
         for(int i = 0; i < 9; i++){
             if(board[i][col] == '.') continue;
             if(colMap[board[i][col] - '0']) return false;
+
             colMap[board[i][col] - '0'] = 1;
         }
 
@@ -48,6 +51,7 @@ private:
             for(int col = startCol; col < startCol + 3; col++){
                 if(board[row][col] == '.') continue;
                 if(boxMap[board[row][col] - '0']) return false;
+
                 boxMap[board[row][col] - '0'] = 1;
             }
         } 
@@ -62,6 +66,7 @@ public:
             if(!isValidCol(board, i)) return false;
         }
 
+        // NOTE: Intervals on all teh for Loops
         for(int row = 0; row <= 6; row += 3){
             for(int col = 0; col <= 6; col += 3){
                 if(!isValidBox(board, row, col)) return false;
@@ -94,7 +99,6 @@ public:
 // Variants:
 // Solving a Sudoku puzzle, Sudoku validator for NxN boards
 
-int main()
-{
+int main(){
     return 0;
 }

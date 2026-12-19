@@ -13,21 +13,28 @@ using namespace std;
 // Revised:
 
 // Intuition:
-//   Use prefix sums and a hashmap to count subarrays. If the
-//   difference between two prefix sums equals K, a valid subarray
-//   exists. The map tracks how many times each prefix sum has appeared.
+// x + y = z
+//     y = z - x
+// Analogically
+// PrefixSum + PreSum => Sum K (We need)
+//             PreSum => Sum K - PrefixSum
+// No of occurance of required PrefixSum will contribute the Cnt of Sum K
+// Such that the current PreSum will contruibute to the Sum K,
+// For the No of times of appearance of PrefixSum
 
 class Solution {
 public:
     int subarraySum(vector<int>& nums, int k) {
         int preSum = 0;
-        int cnt = 0;
+        int cnt    = 0;
+
+        // {sum, cnt}
         map<int, int> mpp;
-        mpp[0] = 1; // For Sequence with K = 0
+        mpp[0] = 1; // For Sequence with K = 0 
 
         for(int i = 0; i < nums.size(); i++){
             preSum += nums[i];
-
+            
             int targetPrefixSum = preSum - k;
             cnt += mpp[targetPrefixSum]; // <=== TRICKY ===>
 

@@ -6,17 +6,15 @@ using namespace std;
 // Link: https://leetcode.com/problems/maximum-product-subarray/
 
 // Pattern:
-// Prefix Product & Suffix Product
+// Prefix Product 
+// Suffix Product
 
 // Confidence:
 // Revised:
 
 // Intuition:
-//   Traverse from both ends simultaneously, computing prefix and
-//   suffix products. Reset to 1 when encountering zero. Track the
-//   maximum product seen so far. This handles negative numbers and
-//   zeros naturally since at least one of the products will be
-//   the maximum subarray product.
+//   Have a Running Product from Both Direction
+//   Reset to 1 when < 1 => Address reset on Neagtive & Zero Products
 
 class Solution {
 public:

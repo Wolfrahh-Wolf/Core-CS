@@ -13,7 +13,7 @@ using namespace std;
 // Revised:
 
 // Intuition:
-//   
+//   Frequency Counting => Hashing
 
 class Solution{
 public:

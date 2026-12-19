@@ -13,17 +13,24 @@ using namespace std;
 // Revised:
 
 // Intuition:
+// Frequency Counting => Hashing
 
-class Solution {
+class Solution{
 public:
     bool isAnagram(string s, string t) {
-        if (s.length() != t.length()) return false;
-        int freq[26] = {0};
-        for (char c : s) freq[c - 'a']++;
-        for (char c : t) freq[c - 'a']--;
-        for (int i = 0; i < 26; i++) {
-            if (freq[i] != 0) return false;
+        if(s.size() != t.size()) return false;
+
+        vector<int> hashArr(256, 0);
+
+        for(int i = 0; i < s.size(); i++){
+            hashArr[s[i]] += 1;
+            hashArr[t[i]] -= 1;
         }
+
+        for(int i = 0; i < s.size(); i++){
+            if(hashArr[s[i]] != 0) return false;
+        }
+
         return true;
     }
 };
@@ -50,7 +57,7 @@ public:
 // Variants:
 // Valid Anagram with Unicode characters, group anagrams in array
 
-int main()
-{
+int main(){
+
     return 0;
 }

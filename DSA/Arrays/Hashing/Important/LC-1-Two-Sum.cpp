@@ -23,7 +23,7 @@ public:
         for(int i = 0; i < nums.size(); i++){
             int remain = target - nums[i];
 
-            if(mpp.find(remain) != mpp.end()){
+            if(mpp.find(remain) != mpp.end()){ // NOTE
                 return{mpp[remain], i};
             }
 

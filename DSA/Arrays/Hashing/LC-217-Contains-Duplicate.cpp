@@ -13,15 +13,17 @@ using namespace std;
 // Revised:
 
 // Intuition:
+// Check Freq => Hashing
 
-class Solution {
+class Solution{
 public:
-    bool containsDuplicate(vector<int>& nums) {
+    bool containsDuplicate(vector<int>& nums){
         unordered_map<int, int> countMap;
         for (int num : nums) {
             countMap[num]++;
-            if (countMap[num] > 1) return true;
+            if(countMap[num] > 1) return true;
         }
+
         return false;
     }
 };

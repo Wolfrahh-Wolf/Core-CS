@@ -13,16 +13,23 @@ using namespace std;
 // Revised:
 
 // Intuition:
-//   Use prefix XOR and a hashmap. If prefixXOR[i] ^ prefixXOR[j] = K,
-//   then the subarray from j+1 to i has XOR equal to K. Count
-//   occurrences of (currentXOR ^ K) in the map.
+// x + y = z
+//     y = z - x
+// Analogically
+// PrefixXOR ^ PreXOR => XOR K (We need)
+//             PreXOR => XOR K ^ PrefixXOR
+// No of occurance of required PrefixXOR will contribute the Cnt of XOR K
+// Such that the current PreXOR will contruibute to the XOR K,
+// For the No of times of appearance of PrefixXOR
 
 class Solution {
   public:
     long subarraysWithXorK(vector<int> &nums, int k){
+        // {xor, cnt}
         map<int, int> mpp;
         mpp[0] = 1; // For subarray with XOR 0
-        int xr = 0;
+
+        int xr  = 0;
         int cnt = 0;
 
         for(int i = 0; i < nums.size(); i++){
@@ -34,10 +41,11 @@ class Solution {
 
             mpp[xr]++;
         }
-
+        
         return cnt;
     }
 };
+
 
 // Approach:
 //   1. Initialize hashmap with {0: 1} and running XOR to 0.

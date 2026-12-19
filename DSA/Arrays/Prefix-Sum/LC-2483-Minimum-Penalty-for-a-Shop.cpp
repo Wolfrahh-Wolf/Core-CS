@@ -23,6 +23,8 @@ public:
         int n = customers.size();
         int minPenalty = INT_MAX;
         int bestHour = 0;
+
+        // NOTE:
         vector<int> prefixY(n + 1, 0);  // prefixY[i] = # Y's in [0,i-1]
 
         // Build prefix sum of Y's
@@ -34,10 +36,10 @@ public:
         for (int hour = 0; hour <= n; hour++){
 
             int nBefore = hour - prefixY[hour];
-            int yAfter = prefixY[n] - prefixY[hour];
+            int yAfter  = prefixY[n] - prefixY[hour];
             int penalty = nBefore + yAfter;
 
-            if (penalty < minPenalty) {
+            if(penalty < minPenalty){
                 minPenalty = penalty;
                 bestHour = hour;
             }

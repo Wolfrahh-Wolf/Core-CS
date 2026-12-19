@@ -12,29 +12,22 @@ using namespace std;
 // Revised:
 
 // Intuition:
-//   A partition has even sum difference when the total sum is even
-//   (since left - right = total - 2*right, which is even iff total
-//   is even). Track prefix sums and check total parity at each cut.
+// Difference Between Left & Right Subarray is Even only if the Sum is Even
+// In that case there will be n - 1 partitions
+// If Sum of Array is Odd then Zero such partituions
 
 class Solution {
 public:
     int countPartitions(vector<int>& nums) {
         int n = nums.size();
-        int sumLeft = nums[0];
-        int sumRight = 0;
-        int count = 0;
+        int total = 0;
 
-        for(int i = 1; i < n; i++){
-            sumRight += nums[i];
+        for(int num : nums){
+            total += num;
         }
 
-        for(int i = 1; i < n; i++){
-            if((sumLeft + sumRight) % 2 == 0) count++;
-            sumLeft += nums[i];
-            sumRight -= nums[i];
-        }
-
-        return count;
+        if(total % 2 == 0) return n-1;
+        else return 0;
     }
 };
 
@@ -62,6 +55,6 @@ public:
 // Count subarrays with even sum, partition array into equal sum parts, minimum partitions for parity
 
 int main(){
-    // Main Function placeholder for testing
+    
     return 0;
 }

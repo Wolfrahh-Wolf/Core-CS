@@ -12,7 +12,8 @@ using namespace std;
 // Confidence:
 // Revised:
 
-// Intuition:
+// Intuition
+//   Use Prefix & Suffix Product
 
 class Solution {
 public:

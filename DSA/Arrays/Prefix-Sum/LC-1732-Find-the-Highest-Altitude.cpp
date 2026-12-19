@@ -12,8 +12,7 @@ using namespace std;
 // Revised:
 
 // Intuition:
-//   Start at altitude 0. As you traverse the gain array, accumulate
-//   the altitude. Track the maximum altitude reached at each step.
+// Track the Ruuning Sum of Height => Running Sum
 
 class Solution {
 public:
